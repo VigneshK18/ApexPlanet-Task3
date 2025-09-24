@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day-to-Day Life Helper</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+  body {background: linear-gradient(135deg, #6a11cb, #2575fc); color:#fff; min-height:100vh; display:flex; flex-direction:column; align-items:center;}
+  header {width:100%; padding:1rem; background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; display:flex; justify-content:center;}
+  nav {display:flex; gap:1.5rem;}
+  nav a {text-decoration:none; color:#fff; font-weight:bold; padding:0.5rem 1rem; border-radius:12px; transition:0.3s;}
+  nav a:hover {background:rgba(255,255,255,0.2); box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+  .page {display:none; padding:2rem; width:100%; max-width:1000px; animation:fadeIn 0.8s ease;}
+  .active {display:block;}
+  @keyframes fadeIn {from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);}}
+  .card {background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); border-radius:20px; padding:2rem; margin:1rem 0; box-shadow:0 8px 20px rgba(0,0,0,0.25); transition: transform 0.3s;}
+  .card:hover {transform: scale(1.05);}
+  button {background:linear-gradient(135deg, #ff6a00, #ee0979); border:none; padding:0.8rem 1.5rem; border-radius:12px; font-size:1rem; font-weight:bold; cursor:pointer; color:#fff; transition: transform 0.2s, box-shadow 0.2s;}
+  button:hover {transform:translateY(-3px); box-shadow:0 6px 15px rgba(0,0,0,0.3);}
+  .hero {text-align:center; margin-top:2rem;}
+  .hero h1 {font-size:2.5rem; margin-bottom:1rem;}
+  .hero p {font-size:1.2rem; opacity:0.9;}
+  .features-grid {display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:2rem;}
+  .features-grid .card {flex:0 1 400px; max-width:450px; background:rgba(255,255,255,0.2); backdrop-filter:blur(15px); border-radius:25px; padding:2rem; margin:1rem 0; box-shadow:0 12px 25px rgba(0,0,0,0.3); transition: transform 0.4s, box-shadow 0.4s, background 0.4s;}
+  .features-grid .card:hover {transform:translateY(-10px) scale(1.05); box-shadow:0 20px 40px rgba(0,0,0,0.4); background:rgba(255,255,255,0.3);}
+  @media screen and (max-width:900px) {.features-grid .card {flex:1 1 80%;}}
+  .typewriter {overflow:hidden; border-right:3px solid #fff; white-space:nowrap; width:0; margin:auto; animation:typing 4s steps(40,end) forwards, blink 0.7s step-end infinite;}
+  @keyframes typing {from {width:0;} to {width:100%;}}
+  @keyframes blink {50% {border-color:transparent;}}
+  .fade-in {opacity:0; transform:translateY(20px); animation:fadeInUp 1s ease forwards;}
+  .fade-in:nth-child(1) {animation-delay:0.3s;}
+  .fade-in:nth-child(2) {animation-delay:0.6s;}
+  .fade-in:nth-child(3) {animation-delay:0.9s;}
+  .fade-in:nth-child(4) {animation-delay:1.2s;}
+  @keyframes fadeInUp {to {opacity:1; transform:translateY(0);}}
+  .option {display:block; margin:0.5rem 0; padding:0.5rem 1rem; background:rgba(255,255,255,0.2); border-radius:12px; cursor:pointer; transition:0.2s;}
+  .option:hover {background:rgba(255,255,255,0.4);}
+  .disabled {pointer-events:none; opacity:0.6;}
+
+  /* Joke box styles */
+  #jokes .card {background: linear-gradient(145deg, #ffb347, #ffcc33); color: #333; text-align: center; font-size: 1.2rem; padding: 2rem; border-radius: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); transition: transform 0.4s, box-shadow 0.4s;}
+  #jokes .card:hover {transform: translateY(-5px) scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.4);}
+  #jokes button {background: linear-gradient(135deg, #ff6a00, #ee0979); font-weight:bold; padding:0.8rem 1.5rem; border-radius:15px; margin-top:1rem; font-size:1rem;}
+
+  /* Weather page styles */
+  #weather .card {background: linear-gradient(145deg, #00c6ff, #0072ff); color: #fff; text-align:center; padding:2rem; border-radius:35px; box-shadow:0 15px 35px rgba(0,0,0,0.4); transition: transform 0.4s, box-shadow 0.4s;}
+  #weather .card:hover {transform: translateY(-8px) scale(1.03); box-shadow:0 25px 50px rgba(0,0,0,0.5);}
+  #weather select {padding:0.5rem 1rem; border-radius:12px; border:none; font-size:1rem; margin:1rem 0; cursor:pointer;}
+  #weather p {margin:0.5rem 0; font-size:1.3rem; transition: 0.3s;}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('tips')">Daily Tips</a>
+    <a href="#" onclick="showPage('quiz')">Quiz</a>
+    <a href="#" onclick="showPage('jokes')">Jokes</a>
+    <a href="#" onclick="showPage('weather')">Weather</a>
+  </nav>
+</header>
+
+<!-- Home Page -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1 class="typewriter">🏠 Welcome to Day-to-Day Life Helper</h1>
+    <p>This site is designed to make your daily life easier and more enjoyable.</p>
+  </div>
+  <div class="features-grid">
+    <div class="card fade-in"><h2>💡 Daily Tips</h2><p>Quick and practical suggestions to keep you healthy, productive, and positive every day.</p></div>
+    <div class="card fade-in"><h2>📝 Quick Quiz</h2><p>Boost your knowledge with short quizzes that make learning fun and engaging.</p></div>
+    <div class="card fade-in"><h2>😂 Random Joke</h2><p>Brighten your mood instantly with lighthearted humor.</p></div>
+    <div class="card fade-in"><h2>🌤️ Weather Updates</h2><p>Stay prepared for the day with accurate weather insights at your fingertips.</p></div>
+  </div>
+</section>
+
+<!-- Daily Tips Page -->
+<section id="tips" class="page">
+  <h2>💡 Daily Tips</h2>
+  <div class="card">Drink at least 2 liters of water every day to stay hydrated.</div>
+  <div class="card">Take a 10-minute walk after meals to improve digestion.</div>
+  <div class="card">Maintain a consistent sleep schedule for better rest.</div>
+  <div class="card">Include more fruits and vegetables in your diet.</div>
+  <div class="card">Take short breaks during work to refresh your mind.</div>
+  <div class="card">Practice deep breathing or meditation for 5-10 minutes daily.</div>
+  <div class="card">Limit screen time before bed to improve sleep quality.</div>
+</section>
+
+<!-- Quiz Page -->
+<section id="quiz" class="page">
+  <h2>📝 Daily Quiz</h2>
+  <div class="card" id="quizCard">
+    <p id="questionText"></p>
+    <div id="options"></div>
+    <p id="quizStatus"></p>
+    <p>Questions answered today: <span id="questionCount">0</span>/10</p>
+    <p>Score: <span id="score">0</span></p>
+  </div>
+</section>
+
+<!-- Jokes Page -->
+<section id="jokes" class="page">
+  <h2>😂 Random Joke</h2>
+  <div class="card">
+    <p id="joke">Click below to get a joke!</p>
+    <button onclick="fetchJoke()">Get Joke</button>
+  </div>
+</section>
+
+<!-- Weather Page -->
+<section id="weather" class="page">
+  <h2>🌤️ Weather Forecast</h2>
+  <div class="card" id="weatherCard">
+    <label for="citySelect">Select a city:</label><br>
+    <select id="citySelect">
+      <option value="28.61,77.20">Delhi</option>
+      <option value="19.07,72.87">Mumbai</option>
+      <option value="13.08,80.27">Chennai</option>
+      <option value="22.57,88.36">Kolkata</option>
+      <option value="12.97,77.59">Bangalore</option>
+    </select>
+    <p id="weatherInfo">Select a city to check weather.</p>
+    <button onclick="fetchWeather()">Get Weather</button>
+  </div>
+</section>
+
+<script>
+// Page navigation
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+// Quiz
+let questions = [
+  {q:"What is the capital of India?", options:["Delhi","Mumbai","Kolkata","Chennai"], answer:0},
+  {q:"Which planet is known as the Red Planet?", options:["Earth","Mars","Jupiter","Venus"], answer:1},
+  {q:"Who wrote 'Hamlet'?", options:["Shakespeare","Tolstoy","Hemingway","Dickens"], answer:0},
+  {q:"2 + 2 * 2 = ?", options:["6","8","4","10"], answer:0},
+  {q:"The largest ocean is?", options:["Atlantic","Indian","Pacific","Arctic"], answer:2},
+  {q:"H2O is chemical formula of?", options:["Oxygen","Hydrogen","Water","Helium"], answer:2},
+  {q:"Which country gifted the Statue of Liberty?", options:["France","USA","UK","Germany"], answer:0},
+  {q:"Which gas is essential for breathing?", options:["CO2","Oxygen","Nitrogen","Helium"], answer:1},
+  {q:"The Great Wall is in?", options:["India","China","Japan","Egypt"], answer:1},
+  {q:"Sun rises in the?", options:["West","East","North","South"], answer:1},
+  {q:"Which is fastest land animal?", options:["Cheetah","Lion","Tiger","Elephant"], answer:0},
+  {q:"Who painted Mona Lisa?", options:["Van Gogh","Da Vinci","Picasso","Rembrandt"], answer:1}
+];
+let qIndex=0, score=0, answeredToday=0;
+
+function loadQuiz(){
+  if(answeredToday>=10){
+    document.getElementById('quizStatus').textContent="✅ Daily limit reached. Come back tomorrow!";
+    document.getElementById('options').innerHTML="";
+    return;
+  }
+  let q = questions[Math.floor(Math.random()*questions.length)];
+  document.getElementById('questionText').textContent=q.q;
+  let optionsDiv=document.getElementById('options'); optionsDiv.innerHTML="";
+  q.options.forEach((opt,i)=>{
+    let btn=document.createElement('button');
+    btn.textContent=opt;
+    btn.className='option';
+    btn.onclick=function(){
+      if(i===q.answer){score++; alert("Correct!");} else {alert("Wrong!");}
+      answeredToday++; document.getElementById('questionCount').textContent=answeredToday;
+      document.getElementById('score').textContent=score;
+      loadQuiz();
+    };
+    optionsDiv.appendChild(btn);
+  });
+}
+loadQuiz();
+
+// Joke
+let currentJoke=localStorage.getItem('currentJoke')||"Click below to get a joke!";
+document.getElementById("joke").textContent=currentJoke;
+async function fetchJoke(){
+  let res=await fetch('https://official-joke-api.appspot.com/random_joke');
+  let data=await res.json();
+  let joke=data.setup + " - " + data.punchline;
+  currentJoke=joke;
+  localStorage.setItem('currentJoke',joke);
+  document.getElementById("joke").textContent=joke;
+}
+
+// Weather
+const weatherDescriptions = {
+0:{text:"Clear sky 🌞",color:"linear-gradient(145deg, #fceabb,#f8b500)"},
+1:{text:"Mainly clear 🌤️",color:"linear-gradient(145deg, #fceabb,#f8b500)"},
+2:{text:"Partly cloudy ⛅",color:"linear-gradient(145deg,#a1c4fd,#c2e9fb)"},
+3:{text:"Overcast ☁️",color:"linear-gradient(145deg,#d7d2cc,#304352)"},
+45:{text:"Fog 🌫️",color:"linear-gradient(145deg,#757f9a,#d7dde8)"},
+48:{text:"Depositing rime fog 🌫️❄️",color:"linear-gradient(145deg,#e0eafc,#cfdef3)"},
+51:{text:"Light drizzle 🌦️",color:"linear-gradient(145deg,#89f7fe,#66a6ff)"},
+53:{text:"Moderate drizzle 🌦️",color:"linear-gradient(145deg,#89f7fe,#66a6ff)"},
+55:{text:"Dense drizzle 🌧️",color:"linear-gradient(145deg,#3a7bd5,#3a6073)"},
+56:{text:"Light freezing drizzle 🌧️❄️",color:"linear-gradient(145deg,#cfd9df,#e2ebf0)"},
+57:{text:"Dense freezing drizzle 🌧️❄️",color:"linear-gradient(145deg,#cfd9df,#e2ebf0)"},
+61:{text:"Slight rain 🌧️",color:"linear-gradient(145deg,#4facfe,#00f2fe)"},
+63:{text:"Moderate rain 🌧️",color:"linear-gradient(145deg,#4facfe,#00f2fe)"},
+65:{text:"Heavy rain 🌧️💦",color:"linear-gradient(145deg,#1e3c72,#2a5298)"},
+66:{text:"Light freezing rain 🌨️",color:"linear-gradient(145deg,#b3cde0,#6497b1)"},
+67:{text:"Heavy freezing rain 🌨️",color:"linear-gradient(145deg,#b3cde0,#6497b1)"},
+71:{text:"Slight snow fall ❄️",color:"linear-gradient(145deg,#e0eafc,#cfdef3)"},
+73:{text:"Moderate snow fall ❄️",color:"linear-gradient(145deg,#d7d2cc,#304352)"},
+75:{text:"Heavy snow fall ❄️❄️",color:"linear-gradient(145deg,#d7d2cc,#304352)"},
+77:{text:"Snow grains ❄️",color:"linear-gradient(145deg,#e0eafc,#cfdef3)"},
+80:{text:"Slight rain showers 🌦️",color:"linear-gradient(145deg,#89f7fe,#66a6ff)"},
+81:{text:"Moderate rain showers 🌦️",color:"linear-gradient(145deg,#3a7bd5,#3a6073)"},
+82:{text:"Violent rain showers ⛈️",color:"linear-gradient(145deg,#1e3c72,#2a5298)"},
+85:{text:"Slight snow showers 🌨️",color:"linear-gradient(145deg,#e0eafc,#cfdef3)"},
+86:{text:"Heavy snow showers 🌨️❄️",color:"linear-gradient(145deg,#d7d2cc,#304352)"},
+95:{text:"Thunderstorm ⚡",color:"linear-gradient(145deg,#434343,#000000)"},
+96:{text:"Thunderstorm + slight hail ⚡🌨️",color:"linear-gradient(145deg,#434343,#000000)"},
+99:{text:"Thunderstorm + heavy hail ⚡❄️",color:"linear-gradient(145deg,#434343,#000000)"}};
+
+async function fetchWeather(){
+  let coords=document.getElementById("citySelect").value.split(",");
+  let lat=coords[0], lon=coords[1];
+  let card=document.getElementById("weatherCard");
+  try{
+    let res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+    let data=await res.json();
+    let code=data.current_weather.weathercode;
+    let desc=weatherDescriptions[code]||{text:"Unknown 🌫️",color:"linear-gradient(145deg,#757f9a,#d7dde8)"};
+    document.getElementById('weatherInfo').innerHTML=
+      `🌡️ Temp: ${data.current_weather.temperature}°C<br>`+
+      `🌬️ Wind: ${data.current_weather.windspeed} km/h<br>`+
+      `🌈 Condition: ${desc.text}`;
+    card.style.background=desc.color;
+  }catch(err){
+    document.getElementById('weatherInfo').textContent='Failed to fetch weather data.';
+    card.style.background="linear-gradient(145deg,#757f9a,#d7dde8)";
+  }
+}
+</script>
+</body>
+</html>
